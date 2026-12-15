@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6320
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.subsistencelivestockfarmrecords.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6320")
+  (:iri-base "https://itonami.cloud/ns/subsistence-livestock-farm-records#")
+
+  (class :subsistence-livestock-farm-records/FarmHousehold
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-livestock-farm-records/DomainGovernedArtifact])
+    (:primary-key :subsistence-livestock-farm-records/householdId)
+    (:required [:subsistence-livestock-farm-records/householdId :subsistence-livestock-farm-records/householdName :subsistence-livestock-farm-records/regionCode :subsistence-livestock-farm-records/laborCapacity :subsistence-livestock-farm-records/foodSecurityLevel :subsistence-livestock-farm-records/registrationTimestamp])
+    (:invariant "The governor must never finalize an animal-treatment, welfare, or breeding decision, and must never override the farmer's own judgment about")
+    (:meaning "governor"))
+
+  (class :subsistence-livestock-farm-records/LivestockHerd
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-livestock-farm-records/DomainGovernedArtifact])
+    (:primary-key :subsistence-livestock-farm-records/herdId)
+    (:required [:subsistence-livestock-farm-records/herdId :subsistence-livestock-farm-records/herdType :subsistence-livestock-farm-records/animalCount :subsistence-livestock-farm-records/lastConditionCheck :subsistence-livestock-farm-records/welfareFlag :subsistence-livestock-farm-records/herdNotes :subsistence-livestock-farm-records/householdId :subsistence-livestock-farm-records/decisionId])
+    (:invariant "The farm-logistics robot may manage feeding schedules and condition check-in records but holds no authority over animal welfare decisions or")
+    (:meaning "actor"))
+
+  (class :subsistence-livestock-farm-records/FeedingSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-livestock-farm-records/DomainGovernedArtifact])
+    (:primary-key :subsistence-livestock-farm-records/scheduleId)
+    (:required [:subsistence-livestock-farm-records/scheduleId :subsistence-livestock-farm-records/scheduledTime :subsistence-livestock-farm-records/feedType :subsistence-livestock-farm-records/feedQuantityKg :subsistence-livestock-farm-records/robotAssigned :subsistence-livestock-farm-records/scheduleStatus :subsistence-livestock-farm-records/herdId])
+    (:invariant "The advisor may suggest procurement coordination and task scheduling but must defer all final decisions to the household's own judgment.")
+    (:meaning "advisor"))
+
+  (class :subsistence-livestock-farm-records/HouseholdTask
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-livestock-farm-records/DomainGovernedArtifact])
+    (:primary-key :subsistence-livestock-farm-records/taskId)
+    (:required [:subsistence-livestock-farm-records/taskId :subsistence-livestock-farm-records/taskDescription :subsistence-livestock-farm-records/assignedLaborer :subsistence-livestock-farm-records/estimatedHours :subsistence-livestock-farm-records/taskPriority :subsistence-livestock-farm-records/completionTimestamp :subsistence-livestock-farm-records/householdId])
+    (:invariant "Every governor decision and actor action must be recorded in the append-only audit ledger with a cryptographic hash for tamper-evidence.")
+    (:meaning "store"))
+
+  (class :subsistence-livestock-farm-records/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-livestock-farm-records/DomainGovernedArtifact])
+    (:primary-key :subsistence-livestock-farm-records/procurementId)
+    (:required [:subsistence-livestock-farm-records/procurementId :subsistence-livestock-farm-records/supplyType :subsistence-livestock-farm-records/quantity :subsistence-livestock-farm-records/unitCost :subsistence-livestock-farm-records/procurementStatus :subsistence-livestock-farm-records/orderTimestamp :subsistence-livestock-farm-records/householdId])
+    (:invariant "All physical interactions modeled by the robotics process solvers must conform to the physics.edn specification for safe animal handling and")
+    (:meaning "specification"))
+
+  (class :subsistence-livestock-farm-records/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-livestock-farm-records/DomainGovernedArtifact])
+    (:primary-key :subsistence-livestock-farm-records/decisionId)
+    (:required [:subsistence-livestock-farm-records/decisionId :subsistence-livestock-farm-records/decisionType :subsistence-livestock-farm-records/governorActor :subsistence-livestock-farm-records/decisionOutcome :subsistence-livestock-farm-records/decisionTimestamp :subsistence-livestock-farm-records/auditTrailHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit-ledger record of a governor-gated decision or gate check within the husbandry governance system."))
+
+  (relation :subsistence-livestock-farm-records/householdManagesHerd
+    (:from :subsistence-livestock-farm-records/FarmHousehold)
+    (:to :subsistence-livestock-farm-records/LivestockHerd)
+    (:foreign-key :subsistence-livestock-farm-records/householdId))
+
+  (relation :subsistence-livestock-farm-records/herdHasFeedingSchedule
+    (:from :subsistence-livestock-farm-records/LivestockHerd)
+    (:to :subsistence-livestock-farm-records/FeedingSchedule)
+    (:foreign-key :subsistence-livestock-farm-records/herdId))
+
+  (relation :subsistence-livestock-farm-records/householdHasTask
+    (:from :subsistence-livestock-farm-records/FarmHousehold)
+    (:to :subsistence-livestock-farm-records/HouseholdTask)
+    (:foreign-key :subsistence-livestock-farm-records/householdId))
+
+  (relation :subsistence-livestock-farm-records/householdRequestsProcurement
+    (:from :subsistence-livestock-farm-records/FarmHousehold)
+    (:to :subsistence-livestock-farm-records/SupplyProcurement)
+    (:foreign-key :subsistence-livestock-farm-records/householdId))
+
+  (relation :subsistence-livestock-farm-records/governorOverseesDecision
+    (:from :subsistence-livestock-farm-records/GovernorDecision)
+    (:to :subsistence-livestock-farm-records/LivestockHerd)
+    (:foreign-key :subsistence-livestock-farm-records/decisionId))
+
+  (action :subsistence-livestock-farm-records/record-animal-condition-check
+    (:target :subsistence-livestock-farm-records/LivestockHerd)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a condition check-in for a livestock herd, updating the last check timestamp and welfare flag."))
+
+  (action :subsistence-livestock-farm-records/assign-feeding-schedule
+    (:target :subsistence-livestock-farm-records/FeedingSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a feeding schedule entry for a herd, assigning the farm-logistics robot if available."))
+
+  (action :subsistence-livestock-farm-records/schedule-household-task
+    (:target :subsistence-livestock-farm-records/HouseholdTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new household labor task and assigns it to a household laborer."))
+
+  (action :subsistence-livestock-farm-records/initiate-supply-procurement
+    (:target :subsistence-livestock-farm-records/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a procurement request for feed or supplies needed by the household."))
+
+  (action :subsistence-livestock-farm-records/log-governor-gate-check
+    (:target :subsistence-livestock-farm-records/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor gate-check decision in the audit ledger, ensuring no animal-treatment or welfare decision is finalized."))
+
+)
