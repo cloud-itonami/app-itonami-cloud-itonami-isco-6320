@@ -1,5 +1,3 @@
-export { assignFeedingSchedule } from './actions/assignFeedingSchedule.js';
-export { initiateSupplyProcurement } from './actions/initiateSupplyProcurement.js';
-export { logGovernorGateCheck } from './actions/logGovernorGateCheck.js';
-export { recordAnimalConditionCheck } from './actions/recordAnimalConditionCheck.js';
-export { scheduleHouseholdTask } from './actions/scheduleHouseholdTask.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

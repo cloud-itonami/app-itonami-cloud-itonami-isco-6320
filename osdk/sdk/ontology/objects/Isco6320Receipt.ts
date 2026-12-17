@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmHousehold } from './FarmHousehold.js';
-import type { FeedingSchedule } from './FeedingSchedule.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco6320SchemeEntry } from './Isco6320SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,48 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LivestockHerd {
+export namespace Isco6320Receipt {
   export type PropertyKeys =
-    | 'animalCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'herdId'
-    | 'herdNotes'
-    | 'herdType'
-    | 'householdId'
-    | 'lastConditionCheck'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'welfareFlag';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governorDecisionRecord: $SingleLinkAccessor<GovernorDecision>;
-    readonly householdRecord: $SingleLinkAccessor<FarmHousehold>;
-    readonly scheduleRecords: FeedingSchedule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6320SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnimalCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly animalCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,33 +70,39 @@ export namespace LivestockHerd {
     /**
      *   property status: active
      *
-     *   display name: 'HerdId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly herdId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HerdNotes'
+     *   display name: 'ReceiptId'
      */
-    readonly herdNotes: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'HerdType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly herdType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdId'
+     *   display name: 'RootCid'
      */
-    readonly householdId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastConditionCheck'
+     *   display name: 'SchemeEntryId'
      */
-    readonly lastConditionCheck: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,41 +118,41 @@ export namespace LivestockHerd {
     /**
      *   property status: active
      *
-     *   display name: 'WelfareFlag'
+     *   display name: 'VerifiedAt'
      */
-    readonly welfareFlag: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LivestockHerd, LivestockHerd.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6320Receipt, Isco6320Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LivestockHerd.Props = keyof LivestockHerd.Props,
-  > = $Osdk.Instance<LivestockHerd, OPTIONS, K>;
+    K extends keyof Isco6320Receipt.Props = keyof Isco6320Receipt.Props,
+  > = $Osdk.Instance<Isco6320Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LivestockHerd.Props = keyof LivestockHerd.Props,
+    K extends keyof Isco6320Receipt.Props = keyof Isco6320Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LivestockHerd extends $ObjectTypeDefinition {
+export interface Isco6320Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LivestockHerd';
-  primaryKeyApiName: 'herdId';
+  apiName: 'Isco6320Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LivestockHerd.ObjectSet;
-    props: LivestockHerd.Props;
-    linksType: LivestockHerd.Links;
-    strictProps: LivestockHerd.StrictProps;
-    requiredProps: 'herdId';
-    apiName: 'LivestockHerd';
-    description: 'A group of livestock animals managed by a household for subsistence purposes.';
-    displayName: 'Livestock Herd';
+    objectSet: Isco6320Receipt.ObjectSet;
+    props: Isco6320Receipt.Props;
+    linksType: Isco6320Receipt.Links;
+    strictProps: Isco6320Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6320Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6320.';
+    displayName: 'ISCO-6320 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,38 +160,30 @@ export interface LivestockHerd extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorDecisionRecord: $ObjectMetadata.Link<GovernorDecision, false>;
-      householdRecord: $ObjectMetadata.Link<FarmHousehold, false>;
-      scheduleRecords: $ObjectMetadata.Link<FeedingSchedule, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6320SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'herdId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnimalCount'
+       *   display name: 'CanonicalTargetId'
        */
-      animalCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +205,39 @@ export interface LivestockHerd extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HerdId'
+       *   display name: 'OntologyVerificationState'
        */
-      herdId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HerdNotes'
+       *   display name: 'ReceiptId'
        */
-      herdNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HerdType'
+       *   display name: 'RepositoryAnchorId'
        */
-      herdType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdId'
+       *   display name: 'RootCid'
        */
-      householdId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastConditionCheck'
+       *   display name: 'SchemeEntryId'
        */
-      lastConditionCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,25 +253,25 @@ export interface LivestockHerd extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WelfareFlag'
+       *   display name: 'VerifiedAt'
        */
-      welfareFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LivestockHerd';
+    rid: 'ri.Isco6320Receipt';
     status: 'ACTIVE';
-    titleProperty: 'herdId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LivestockHerd = {
+export const Isco6320Receipt = {
   type: 'object',
-  apiName: 'LivestockHerd',
+  apiName: 'Isco6320Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'herdId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LivestockHerd',
+    rid: 'ri.Isco6320Receipt',
   },
-} satisfies LivestockHerd & { internalDoNotUseMetadata: { rid: string } } as LivestockHerd;
+} satisfies Isco6320Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6320Receipt;

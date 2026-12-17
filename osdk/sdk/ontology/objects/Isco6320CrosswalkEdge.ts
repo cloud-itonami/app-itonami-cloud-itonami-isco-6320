@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmHousehold } from './FarmHousehold.js';
+import type { Isco6320ConceptNode } from './Isco6320ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HouseholdTask {
+export namespace Isco6320CrosswalkEdge {
   export type PropertyKeys =
-    | 'assignedLaborer'
-    | 'completionTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'estimatedHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'householdId'
-    | 'taskDescription'
-    | 'taskId'
-    | 'taskPriority'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly householdRecord: $SingleLinkAccessor<FarmHousehold>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6320ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedLaborer'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedLaborer: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletionTimestamp'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completionTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace HouseholdTask {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedHours'
+     *   display name: 'EgressPermitted'
      */
-    readonly estimatedHours: $PropType['double'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace HouseholdTask {
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdId'
+     *   display name: 'MappingRelation'
      */
-    readonly householdId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly taskDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taskId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskPriority'
+     *   display name: 'TargetConceptCode'
      */
-    readonly taskPriority: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace HouseholdTask {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HouseholdTask, HouseholdTask.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6320CrosswalkEdge, Isco6320CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HouseholdTask.Props = keyof HouseholdTask.Props,
-  > = $Osdk.Instance<HouseholdTask, OPTIONS, K>;
+    K extends keyof Isco6320CrosswalkEdge.Props = keyof Isco6320CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6320CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HouseholdTask.Props = keyof HouseholdTask.Props,
+    K extends keyof Isco6320CrosswalkEdge.Props = keyof Isco6320CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HouseholdTask extends $ObjectTypeDefinition {
+export interface Isco6320CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HouseholdTask';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isco6320CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HouseholdTask.ObjectSet;
-    props: HouseholdTask.Props;
-    linksType: HouseholdTask.Links;
-    strictProps: HouseholdTask.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'HouseholdTask';
-    description: 'A labor task assigned to household members for farm operations.';
-    displayName: 'Household Task';
+    objectSet: Isco6320CrosswalkEdge.ObjectSet;
+    props: Isco6320CrosswalkEdge.Props;
+    linksType: Isco6320CrosswalkEdge.Links;
+    strictProps: Isco6320CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6320CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6320 concepts to external registries.';
+    displayName: 'ISCO-6320 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface HouseholdTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      householdRecord: $ObjectMetadata.Link<FarmHousehold, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6320ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedLaborer'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedLaborer: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletionTimestamp'
+       *   display name: 'ConceptNodeId'
        */
-      completionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface HouseholdTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedHours'
+       *   display name: 'EgressPermitted'
        */
-      estimatedHours: $PropertyDef<'double', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface HouseholdTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdId'
+       *   display name: 'MappingRelation'
        */
-      householdId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      taskDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'RepositoryAnchorId'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskPriority'
+       *   display name: 'TargetConceptCode'
        */
-      taskPriority: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface HouseholdTask extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HouseholdTask';
+    rid: 'ri.Isco6320CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HouseholdTask = {
+export const Isco6320CrosswalkEdge = {
   type: 'object',
-  apiName: 'HouseholdTask',
+  apiName: 'Isco6320CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HouseholdTask',
+    rid: 'ri.Isco6320CrosswalkEdge',
   },
-} satisfies HouseholdTask & { internalDoNotUseMetadata: { rid: string } } as HouseholdTask;
+} satisfies Isco6320CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6320CrosswalkEdge;
