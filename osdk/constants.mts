@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6320" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-632-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.subsistencelivestockfarmrecords" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6320" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6320" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Subsistence Livestock Farm Record-Keeping Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for subsistence livestock farm record-keeping, animal condition tracking, household labor scheduling, and feed/supply procurement coordination under ISCO-08 6320." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/subsistence-livestock-farm-records-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6320 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6320: cloud-itonami-isco-6320" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6320ToRepositoryAnchor",
+    "fromObject": "Isco6320SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6320ToCanonicalParent",
+    "fromObject": "Isco6320SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6320-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FarmHousehold": "householdId",
-  "LivestockHerd": "herdId",
-  "FeedingSchedule": "scheduleId",
-  "HouseholdTask": "taskId",
-  "SupplyProcurement": "procurementId",
-  "GovernorDecision": "decisionId"
+  "Isco6320SchemeEntry": "schemeEntryId",
+  "Isco6320ConceptNode": "conceptNodeId",
+  "Isco6320CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6320Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "record-animal-condition-check": {
-    "objectType": "LivestockHerd",
-    "primaryKey": "herdId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6320SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assign-feeding-schedule": {
-    "objectType": "FeedingSchedule",
-    "primaryKey": "scheduleId"
+  "register-concept-node": {
+    "objectType": "Isco6320ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "schedule-household-task": {
-    "objectType": "HouseholdTask",
-    "primaryKey": "taskId"
-  },
-  "initiate-supply-procurement": {
-    "objectType": "SupplyProcurement",
-    "primaryKey": "procurementId"
-  },
-  "log-governor-gate-check": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6320CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
